@@ -1,0 +1,14 @@
+name: att
+on: [workflow_dispatch]
+permissions:
+  id-token: write
+  attestations: write
+  contents: read
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "ATTEST_SUBJECT_$GITHUB_REPOSITORY" > artifact.txt; sha256sum artifact.txt
+      - uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: artifact.txt
