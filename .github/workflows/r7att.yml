@@ -1,0 +1,14 @@
+name: r7att
+on: workflow_dispatch
+permissions:
+  id-token: write
+  attestations: write
+  contents: read
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo R7-ATT-CANARY > r7art.txt && sha256sum r7art.txt
+      - uses: actions/attest-build-provenance@v3
+        with:
+          subject-path: r7art.txt
